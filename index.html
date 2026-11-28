@@ -10,6 +10,20 @@
     href="https://fonts.googleapis.com/css2?family=Noto+Devanagari:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '2160535268188695');
+  fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
   <style>
     :root {
       --bg-top: #1a0f3f;
@@ -329,6 +343,10 @@
   </style>
 </head>
 <body>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=2160535268188695&ev=PageView&noscript=1"
+  /></noscript>
+
   <main class="page">
     <section class="chart-banner" aria-label="Live Stock Market Candlestick Chart">
       <div class="chart-meta">
@@ -377,6 +395,7 @@
       <div class="hands-cue" aria-hidden="true">👇👇👇👇👇👇👇👇</div>
 
       <a
+        id="telegramJoinBtn"
         class="telegram-btn"
         href="https://t.me/+g_YiluUPVKxkMWM1"
         target="_blank"
@@ -399,6 +418,18 @@
 
   <script>
     (function () {
+      const telegramBtn = document.getElementById("telegramJoinBtn");
+      if (telegramBtn) {
+        telegramBtn.addEventListener("click", function () {
+          if (typeof window.fbq === "function") {
+            window.fbq("track", "Lead", {
+              content_name: "JOIN TELEGRAM CHANNEL",
+              content_category: "Telegram"
+            });
+          }
+        });
+      }
+
       const canvas = document.getElementById("candleChart");
       const tickerEl = document.getElementById("marketTicker");
       if (!canvas) return;
