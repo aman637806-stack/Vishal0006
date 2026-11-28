@@ -235,6 +235,28 @@
       gap: clamp(5px, 0.9vh, 8px);
     }
 
+    .hands-cue {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: clamp(18px, 2.6vh, 22px);
+      line-height: 1;
+      margin-bottom: 2px;
+      filter: drop-shadow(0 4px 10px rgba(255, 214, 70, 0.35));
+      animation: handsBounce 1.1s ease-in-out infinite;
+      user-select: none;
+    }
+
+    @keyframes handsBounce {
+      0%, 100% {
+        transform: translateY(-2px);
+      }
+      50% {
+        transform: translateY(3px);
+      }
+    }
+
     .telegram-btn {
       width: 100%;
       display: flex;
@@ -298,6 +320,12 @@
       direction: rtl;
       line-height: 1.6;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hands-cue {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -346,6 +374,8 @@
     </div>
 
     <div class="cta-wrap">
+      <div class="hands-cue" aria-hidden="true">👇👇👇👇👇👇👇👇</div>
+
       <a
         class="telegram-btn"
         href="https://t.me/+g_YiluUPVKxkMWM1"
