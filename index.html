@@ -1,0 +1,292 @@
+# <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUSLIM COMMUNITY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-top: #1c1042;
+      --bg-mid: #100926;
+      --bg-bottom: #080414;
+      --text-main: #ffffff;
+      --text-muted: rgba(235, 232, 255, 0.78);
+      --accent-blue: #4ea8ff;
+      --accent-teal: #38e8b0;
+      --btn-start: #7b4dff;
+      --btn-end: #3898ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 50% 6%, rgba(110, 64, 255, 0.28), transparent 44%),
+        radial-gradient(circle at 85% 75%, rgba(44, 155, 255, 0.14), transparent 40%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .page {
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: clamp(14px, 2.6vh, 28px) 20px clamp(12px, 2.2vh, 22px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(8px, 1.4vh, 14px);
+      text-align: center;
+    }
+
+    .hero-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(8px, 1.5vh, 14px);
+    }
+
+    /* Avatar Ring */
+    .avatar-ring {
+      position: relative;
+      width: clamp(106px, 18vh, 148px);
+      height: clamp(106px, 18vh, 148px);
+      border-radius: 50%;
+      padding: 4px;
+      background: conic-gradient(
+        from 140deg,
+        #35d6ff 0deg,
+        #5b6cff 95deg,
+        #c84bff 185deg,
+        #ff6b6b 260deg,
+        #ffd166 315deg,
+        #35d6ff 360deg
+      );
+      box-shadow:
+        0 0 28px rgba(107, 92, 255, 0.35),
+        0 12px 26px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #140b2e;
+      border: 3px solid #120929;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .eyebrow {
+      font-size: clamp(10px, 1.4vh, 12px);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(226, 222, 255, 0.72);
+    }
+
+    .brand-title {
+      font-size: clamp(22px, 3.8vh, 36px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.12;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ffffff 0%, #8ad4ff 52%, #5ef2c2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .urdu-headline {
+      font-family: "Noto Nastaliq Urdu", serif;
+      font-size: clamp(15px, 2.3vh, 21px);
+      font-weight: 600;
+      line-height: 1.85;
+      color: #f4f2ff;
+      direction: rtl;
+      max-width: 440px;
+    }
+
+    .description {
+      max-width: 430px;
+      font-size: clamp(12.5px, 1.85vh, 15px);
+      line-height: 1.5;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .cta-wrap {
+      width: 100%;
+      max-width: 410px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(6px, 1.1vh, 10px);
+    }
+
+    .telegram-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: clamp(11px, 1.8vh, 15px) clamp(16px, 2.4vh, 22px);
+      border-radius: 16px;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(90deg, var(--btn-start) 0%, var(--btn-end) 100%);
+      box-shadow:
+        0 10px 26px rgba(79, 114, 255, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .telegram-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+      box-shadow:
+        0 14px 32px rgba(79, 114, 255, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .telegram-btn:active {
+      transform: translateY(0);
+    }
+
+    .telegram-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .btn-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    .btn-title {
+      font-size: clamp(13.5px, 2vh, 16px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .btn-sub {
+      font-size: clamp(11px, 1.55vh, 12.5px);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 2px;
+    }
+
+    .urdu-footer {
+      font-family: "Noto Nastaliq Urdu", serif;
+      font-size: clamp(12.5px, 1.8vh, 15px);
+      color: rgba(214, 210, 245, 0.72);
+      direction: rtl;
+      line-height: 1.75;
+    }
+
+    @media (max-height: 680px) {
+      .avatar-ring {
+        width: 92px;
+        height: 92px;
+      }
+
+      .brand-title {
+        font-size: 22px;
+      }
+
+      .urdu-headline {
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .description {
+        font-size: 12px;
+        line-height: 1.42;
+      }
+
+      .telegram-btn {
+        padding: 10px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="hero-group">
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          <img
+            src="https://i.ibb.co/mVD3WVwn/IMG-20261128-WA0067.jpg"
+            alt="MUSLIM COMMUNITY"
+          />
+        </div>
+      </div>
+
+      <p class="eyebrow">WELCOME TO THE LEARNING COMMUNITY</p>
+
+      <h1 class="brand-title">MUSLIM COMMUNITY</h1>
+
+      <p class="urdu-headline">
+        اسٹاک مارکیٹ سیکھیں، سمجھیں اور بہتر فیصلے کریں
+      </p>
+
+      <p class="description">
+        Your space for stock market learning, market insights and trading education.
+        Learn the basics, understand charts and build your knowledge step by step.
+      </p>
+    </div>
+
+    <div class="cta-wrap">
+      <a
+        class="telegram-btn"
+        href="https://t.me/+g_YiluUPVKxkMWM1"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg class="telegram-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M21.944 4.668a1.5 1.5 0 0 0-1.63-.245L3.17 11.03a1.5 1.5 0 0 0 .12 2.84l4.185 1.31 1.615 5.055a1.5 1.5 0 0 0 2.555.56l2.31-2.37 4.41 3.24a1.5 1.5 0 0 0 2.37-.93l2.82-14.32a1.5 1.5 0 0 0-.5-1.747ZM9.12 14.27l8.89-5.56-6.93 7.12-.27 3.17-1.69-4.73Z"
+          />
+        </svg>
+        <span class="btn-text">
+          <span class="btn-title">JOIN TELEGRAM CHANNEL</span>
+          <span class="btn-sub">Free learning updates • Join our community</span>
+        </span>
+      </a>
+
+      <p class="urdu-footer">ہمارے ٹیلیگرام چینل میں شامل ہوں</p>
+    </div>
+  </main>
+</body>
+</html>
+Vishal0006
