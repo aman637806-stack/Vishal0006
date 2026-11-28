@@ -1,4 +1,4 @@
-# <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -7,18 +7,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Devanagari:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bg-top: #1c1042;
-      --bg-mid: #100926;
-      --bg-bottom: #080414;
+      --bg-top: #1a0f3f;
+      --bg-mid: #0e0824;
+      --bg-bottom: #070312;
       --text-main: #ffffff;
       --text-muted: rgba(235, 232, 255, 0.78);
-      --accent-blue: #4ea8ff;
-      --accent-teal: #38e8b0;
       --btn-start: #7b4dff;
       --btn-end: #3898ff;
     }
@@ -47,13 +45,82 @@
       width: 100%;
       max-width: 540px;
       margin: 0 auto;
-      padding: clamp(14px, 2.6vh, 28px) 20px clamp(12px, 2.2vh, 22px);
+      padding: clamp(10px, 1.8vh, 18px) 18px clamp(12px, 2vh, 20px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: clamp(8px, 1.4vh, 14px);
+      gap: clamp(6px, 1vh, 10px);
       text-align: center;
+    }
+
+    /* Top Live Candlestick Chart Strip */
+    .chart-banner {
+      width: 100%;
+      border-radius: 14px;
+      background: rgba(13, 8, 34, 0.85);
+      border: 1px solid rgba(138, 212, 255, 0.18);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      padding: 6px 10px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .chart-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(226, 222, 255, 0.78);
+    }
+
+    .chart-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #5ef2c2;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #5ef2c2;
+      box-shadow: 0 0 8px #5ef2c2;
+    }
+
+    .chart-canvas-wrap {
+      width: 100%;
+      height: clamp(64px, 10.5vh, 88px);
+      border-radius: 9px;
+      overflow: hidden;
+      background: rgba(7, 4, 18, 0.72);
+      position: relative;
+    }
+
+    #candleChart {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Hindi Callout Below Chart */
+    .hindi-callout {
+      font-family: "Noto Devanagari", "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(13px, 1.9vh, 15.5px);
+      font-weight: 600;
+      line-height: 1.45;
+      color: #8ad4ff;
+      background: rgba(123, 77, 255, 0.12);
+      border: 1px solid rgba(138, 212, 255, 0.22);
+      border-radius: 999px;
+      padding: 4px 14px;
+      max-width: 100%;
     }
 
     .hero-group {
@@ -61,16 +128,16 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(8px, 1.5vh, 14px);
+      gap: clamp(6px, 1.1vh, 10px);
     }
 
     /* Avatar Ring */
     .avatar-ring {
       position: relative;
-      width: clamp(106px, 18vh, 148px);
-      height: clamp(106px, 18vh, 148px);
+      width: clamp(86px, 13.5vh, 116px);
+      height: clamp(86px, 13.5vh, 116px);
       border-radius: 50%;
-      padding: 4px;
+      padding: 3.5px;
       background: conic-gradient(
         from 140deg,
         #35d6ff 0deg,
@@ -81,8 +148,8 @@
         #35d6ff 360deg
       );
       box-shadow:
-        0 0 28px rgba(107, 92, 255, 0.35),
-        0 12px 26px rgba(0, 0, 0, 0.45);
+        0 0 24px rgba(107, 92, 255, 0.35),
+        0 10px 22px rgba(0, 0, 0, 0.45);
       flex-shrink: 0;
     }
 
@@ -92,7 +159,7 @@
       border-radius: 50%;
       overflow: hidden;
       background: #140b2e;
-      border: 3px solid #120929;
+      border: 2.5px solid #120929;
     }
 
     .avatar-inner img {
@@ -104,15 +171,15 @@
     }
 
     .eyebrow {
-      font-size: clamp(10px, 1.4vh, 12px);
+      font-size: clamp(9.5px, 1.25vh, 11px);
       font-weight: 700;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: rgba(226, 222, 255, 0.72);
     }
 
     .brand-title {
-      font-size: clamp(22px, 3.8vh, 36px);
+      font-size: clamp(20px, 3.2vh, 30px);
       font-weight: 800;
       letter-spacing: 0.04em;
       line-height: 1.12;
@@ -125,20 +192,38 @@
 
     .urdu-headline {
       font-family: "Noto Nastaliq Urdu", serif;
-      font-size: clamp(15px, 2.3vh, 21px);
+      font-size: clamp(13.5px, 1.95vh, 17.5px);
       font-weight: 600;
-      line-height: 1.85;
+      line-height: 1.7;
       color: #f4f2ff;
       direction: rtl;
       max-width: 440px;
     }
 
     .description {
-      max-width: 430px;
-      font-size: clamp(12.5px, 1.85vh, 15px);
-      line-height: 1.5;
+      max-width: 440px;
+      font-size: clamp(12px, 1.65vh, 14px);
+      line-height: 1.45;
       color: var(--text-muted);
       font-weight: 400;
+    }
+
+    .topics {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      max-width: 450px;
+    }
+
+    .topic-pill {
+      font-size: clamp(10.5px, 1.35vh, 11.5px);
+      font-weight: 600;
+      color: #e6f4ff;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(138, 212, 255, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .cta-wrap {
@@ -147,15 +232,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(6px, 1.1vh, 10px);
+      gap: clamp(5px, 0.9vh, 8px);
     }
 
     .telegram-btn {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: clamp(11px, 1.8vh, 15px) clamp(16px, 2.4vh, 22px);
+      gap: 13px;
+      padding: clamp(10px, 1.5vh, 13px) clamp(15px, 2.2vh, 20px);
       border-radius: 16px;
       text-decoration: none;
       color: #ffffff;
@@ -179,8 +264,8 @@
     }
 
     .telegram-icon {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       flex-shrink: 0;
     }
 
@@ -193,61 +278,49 @@
     }
 
     .btn-title {
-      font-size: clamp(13.5px, 2vh, 16px);
+      font-size: clamp(13px, 1.8vh, 15px);
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
     .btn-sub {
-      font-size: clamp(11px, 1.55vh, 12.5px);
+      font-size: clamp(10.5px, 1.4vh, 12px);
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.9);
       margin-top: 2px;
     }
 
     .urdu-footer {
       font-family: "Noto Nastaliq Urdu", serif;
-      font-size: clamp(12.5px, 1.8vh, 15px);
+      font-size: clamp(11.5px, 1.6vh, 14px);
       color: rgba(214, 210, 245, 0.72);
       direction: rtl;
-      line-height: 1.75;
-    }
-
-    @media (max-height: 680px) {
-      .avatar-ring {
-        width: 92px;
-        height: 92px;
-      }
-
-      .brand-title {
-        font-size: 22px;
-      }
-
-      .urdu-headline {
-        font-size: 14px;
-        line-height: 1.7;
-      }
-
-      .description {
-        font-size: 12px;
-        line-height: 1.42;
-      }
-
-      .telegram-btn {
-        padding: 10px 16px;
-      }
+      line-height: 1.6;
     }
   </style>
 </head>
 <body>
   <main class="page">
+    <section class="chart-banner" aria-label="Live Stock Market Candlestick Chart">
+      <div class="chart-meta">
+        <span class="chart-live"><span class="live-dot"></span>LIVE MARKET CANDLES</span>
+        <span id="marketTicker">NIFTY 50 • +1.28%</span>
+      </div>
+      <div class="chart-canvas-wrap">
+        <canvas id="candleChart"></canvas>
+      </div>
+    </section>
+
+    <p class="hindi-callout">ट्रेडिंग सीखने के लिए Telegram चैनल जॉइन करें।</p>
+
     <div class="hero-group">
       <div class="avatar-ring">
         <div class="avatar-inner">
           <img
             src="https://i.ibb.co/mVD3WVwn/IMG-20261128-WA0067.jpg"
             alt="MUSLIM COMMUNITY"
+            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%232b1766%22/><stop offset=%22100%25%22 stop-color=%22%23100829%22/></linearGradient></defs><rect width=%22200%22 height=%22200%22 fill=%22url(%23g)%22/><circle cx=%22100%22 cy=%2276%22 r=%2234%22 fill=%22%238ad4ff%22 fill-opacity=%220.85%22/><path d=%22M38 176c8-34 34-52 62-52s54 18 62 52%22 fill=%22%235ef2c2%22 fill-opacity=%220.8%22/></svg>');"
           />
         </div>
       </div>
@@ -261,9 +334,15 @@
       </p>
 
       <p class="description">
-        Your space for stock market learning, market insights and trading education.
-        Learn the basics, understand charts and build your knowledge step by step.
+        Stock market education, candlestick chart reading, trend analysis, and
+        disciplined risk management for steady learning.
       </p>
+
+      <div class="topics">
+        <span class="topic-pill">Candlestick Patterns</span>
+        <span class="topic-pill">Price Action</span>
+        <span class="topic-pill">Risk Management</span>
+      </div>
     </div>
 
     <div class="cta-wrap">
@@ -280,13 +359,151 @@
         </svg>
         <span class="btn-text">
           <span class="btn-title">JOIN TELEGRAM CHANNEL</span>
-          <span class="btn-sub">Free learning updates • Join our community</span>
+          <span class="btn-sub">ट्रेडिंग सीखने के लिए Telegram चैनल जॉइन करें।</span>
         </span>
       </a>
 
       <p class="urdu-footer">ہمارے ٹیلیگرام چینل میں شامل ہوں</p>
     </div>
   </main>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("candleChart");
+      const tickerEl = document.getElementById("marketTicker");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      const candles = [];
+      let lastClose = 100;
+
+      function createCandle(openPrice) {
+        const move = (Math.random() - 0.46) * 14;
+        const closePrice = Math.max(40, Math.min(160, openPrice + move));
+        const highPrice = Math.max(openPrice, closePrice) + 3 + Math.random() * 9;
+        const lowPrice = Math.min(openPrice, closePrice) - 3 - Math.random() * 9;
+        return {
+          open: openPrice,
+          close: closePrice,
+          high: highPrice,
+          low: lowPrice
+        };
+      }
+
+      for (let i = 0; i < 34; i++) {
+        const c = createCandle(lastClose);
+        candles.push(c);
+        lastClose = c.close;
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { width: rect.width, height: rect.height };
+      }
+
+      let dims = resizeCanvas();
+      window.addEventListener("resize", () => {
+        dims = resizeCanvas();
+      });
+
+      function priceToY(price, minP, maxP, h) {
+        const pad = 7;
+        const span = Math.max(1, maxP - minP);
+        return h - pad - ((price - minP) / span) * (h - pad * 2);
+      }
+
+      function draw() {
+        const { width: w, height: h } = dims;
+        ctx.clearRect(0, 0, w, h);
+
+        // Horizontal subtle grid lines
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+        ctx.lineWidth = 1;
+        for (let r = 1; r <= 3; r++) {
+          const gy = (h / 4) * r;
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(w, gy);
+          ctx.stroke();
+        }
+
+        let minP = Infinity;
+        let maxP = -Infinity;
+        for (const c of candles) {
+          if (c.low < minP) minP = c.low;
+          if (c.high > maxP) maxP = c.high;
+        }
+
+        const slotW = w / candles.length;
+        const bodyW = Math.max(4, Math.min(11, slotW * 0.62));
+        const closePoints = [];
+
+        candles.forEach((c, idx) => {
+          const cx = idx * slotW + slotW / 2;
+          const yOpen = priceToY(c.open, minP, maxP, h);
+          const yClose = priceToY(c.close, minP, maxP, h);
+          const yHigh = priceToY(c.high, minP, maxP, h);
+          const yLow = priceToY(c.low, minP, maxP, h);
+          const isBull = c.close >= c.open;
+          const color = isBull ? "#2ee59d" : "#ff5c77";
+
+          // Wick
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(cx, yHigh);
+          ctx.lineTo(cx, yLow);
+          ctx.stroke();
+
+          // Body
+          const topY = Math.min(yOpen, yClose);
+          const bodyH = Math.max(3, Math.abs(yClose - yOpen));
+          ctx.fillStyle = color;
+          ctx.fillRect(cx - bodyW / 2, topY, bodyW, bodyH);
+
+          closePoints.push({ x: cx, y: yClose });
+        });
+
+        // Smooth price line connecting candle closes
+        if (closePoints.length > 1) {
+          ctx.strokeStyle = "rgba(138, 212, 255, 0.85)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(closePoints[0].x, closePoints[0].y);
+          for (let i = 1; i < closePoints.length; i++) {
+            ctx.lineTo(closePoints[i].x, closePoints[i].y);
+          }
+          ctx.stroke();
+
+          const lastPt = closePoints[closePoints.length - 1];
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(lastPt.x, lastPt.y, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      draw();
+
+      setInterval(() => {
+        const nextCandle = createCandle(lastClose);
+        candles.shift();
+        candles.push(nextCandle);
+        lastClose = nextCandle.close;
+
+        if (tickerEl) {
+          const pct = (((lastClose - 100) / 100) * 100 + 1.28).toFixed(2);
+          const sign = Number(pct) >= 0 ? "+" : "";
+          tickerEl.textContent = `NIFTY 50 • ${sign}${pct}%`;
+          tickerEl.style.color = Number(pct) >= 0 ? "#5ef2c2" : "#ff7b90";
+        }
+        draw();
+      }, 950);
+    })();
+  </script>
 </body>
 </html>
-Vishal0006
